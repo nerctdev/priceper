@@ -1,0 +1,9 @@
+{
+  "name": "PricePer",
+  "description": "Unit price comparison calculator — find the best value per unit at the grocery store",
+  "date": "2026-06-03",
+  "icon": "💰",
+  "type": "web",
+  "tech": "node+js+css",
+  "tags": ["biasa", "calculator", "shopping"]
+}

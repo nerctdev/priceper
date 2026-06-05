@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRICEPER — Unit Price Comparison Calculator</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏷️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <div id="app">
+    <div class="hazard-stripe"></div>
+
+    <header>
+      <h1>PRICEPER</h1>
+      <p class="header-sub">Unit Price Comparison</p>
+    </header>
+
+    <div class="hazard-stripe hazard-stripe--thin"></div>
+
+    <div class="toolbar">
+      <button id="addBtn" class="btn btn-primary">+ Add Product</button>
+      <button id="sortBtn" class="btn btn-secondary">Sort ↑</button>
+      <button id="clearBtn" class="btn btn-secondary btn-clear">Clear All</button>
+    </div>
+
+    <div id="emptyState" class="empty-state">
+      <div class="empty-icon">🏷️</div>
+      <h2>No Products Yet</h2>
+      <p>Tap <strong>+ Add Product</strong> to start comparing unit prices. Enter price &amp; quantity for each item — the best value is highlighted automatically.</p>
+    </div>
+
+    <div id="productList" class="product-list hidden"></div>
+
+    <div class="hazard-stripe"></div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

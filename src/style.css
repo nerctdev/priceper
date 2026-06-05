@@ -1,0 +1,300 @@
+/* ===========================
+   PRICEPER — Industrial Warehouse Theme
+   =========================== */
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --yellow: #f5c800;
+  --yellow-dark: #d4a800;
+  --black: #1a1a1a;
+  --gray-bg: #c8c4b8;
+  --gray-card: #d6d2c6;
+  --gray-card-alt: #e0dcd0;
+  --gray-text: #555;
+  --white: #f5f3ee;
+  --green: #1a7a3a;
+  --green-bg: #d4edda;
+  --red: #c0392b;
+  --radius: 4px;
+  --shadow: 0 2px 8px rgba(0,0,0,.25);
+
+  --font-head: 'Bebas Neue', sans-serif;
+  --font-num: 'JetBrains Mono', monospace;
+  --font-body: system-ui, -apple-system, sans-serif;
+
+  --space-xs: clamp(4px, 1.5vw, 8px);
+  --space-sm: clamp(6px, 2vw, 12px);
+  --space-md: clamp(12px, 3vw, 20px);
+  --space-lg: clamp(16px, 4vw, 32px);
+  --space-xl: clamp(24px, 5vw, 48px);
+
+  --text-xs: clamp(0.625rem, 1.5vw, 0.75rem);
+  --text-sm: clamp(0.75rem, 2vw, 0.875rem);
+  --text-md: clamp(0.875rem, 2.5vw, 1rem);
+  --text-lg: clamp(1.25rem, 4vw, 2rem);
+  --text-xl: clamp(2rem, 8vw, 4rem);
+  --text-2xl: clamp(2.5rem, 10vw, 6rem);
+}
+
+html { font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--gray-bg);
+  color: var(--black);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Hazard Stripes ── */
+.hazard-stripe {
+  height: clamp(12px, 3vw, 20px);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--yellow) 0px, var(--yellow) 20px,
+    var(--black) 20px, var(--black) 40px
+  );
+  background-size: 40px 100%;
+}
+.hazard-stripe--thin {
+  height: clamp(6px, 1.5vw, 10px);
+}
+
+/* ── App Container ── */
+#app {
+  max-width: min(100%, 800px);
+  margin: 0 auto;
+}
+
+/* ── Header ── */
+header {
+  background: var(--black);
+  padding: var(--space-md) var(--space-lg);
+  text-align: center;
+}
+
+h1 {
+  font-family: var(--font-head);
+  font-size: var(--text-2xl);
+  line-height: 1;
+  color: var(--yellow);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.header-sub {
+  font-family: var(--font-head);
+  font-size: var(--text-lg);
+  line-height: 1;
+  color: var(--white);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: var(--space-xs);
+}
+
+/* ── Toolbar ── */
+.toolbar {
+  background: var(--black);
+  padding: var(--space-sm) var(--space-lg) var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* ── Buttons ── */
+.btn {
+  font-family: var(--font-head);
+  font-size: var(--text-lg);
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  transition: filter 0.1s, transform 0.1s;
+}
+.btn:active { transform: scale(0.96); }
+
+.btn-primary {
+  background: var(--yellow);
+  color: var(--black);
+}
+.btn-primary:hover { filter: brightness(1.1); }
+
+.btn-secondary {
+  background: var(--gray-bg);
+  color: var(--black);
+}
+.btn-secondary:hover { filter: brightness(1.15); }
+
+.btn-clear { margin-left: auto; }
+
+/* ── Empty State ── */
+.empty-state {
+  background: var(--gray-card);
+  text-align: center;
+  padding: var(--space-xl) var(--space-lg);
+  border-bottom: 3px solid var(--black);
+}
+.empty-icon { font-size: 3rem; margin-bottom: var(--space-sm); }
+.empty-state h2 {
+  font-family: var(--font-head);
+  font-size: var(--text-xl);
+  letter-spacing: 0.03em;
+  color: var(--black);
+}
+.empty-state p {
+  font-size: var(--text-md);
+  color: var(--gray-text);
+  margin-top: var(--space-sm);
+  max-width: 30em;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.5;
+}
+
+.hidden { display: none !important; }
+
+/* ── Product List ── */
+.product-list {
+  background: var(--gray-card);
+  padding: var(--space-sm) 0;
+  border-bottom: 3px solid var(--black);
+}
+
+.product-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto auto;
+  gap: var(--space-xs);
+  align-items: end;
+  padding: var(--space-sm) var(--space-lg);
+  border-bottom: 1px solid rgba(0,0,0,.12);
+  position: relative;
+}
+.product-row:last-child { border-bottom: none; }
+
+.product-row--best {
+  background: var(--green-bg);
+  border-left: 4px solid var(--green);
+}
+
+/* ── Input Groups ── */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.input-group label {
+  font-family: var(--font-head);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-text);
+}
+
+.product-row input,
+.product-row select {
+  font-family: var(--font-num);
+  font-size: var(--text-md);
+  font-weight: 500;
+  background: var(--white);
+  border: 2px solid var(--black);
+  padding: var(--space-xs) var(--space-sm);
+  min-height: 44px;
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+.product-row input:focus,
+.product-row select:focus {
+  outline: none;
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 2px rgba(245,200,0,.35);
+}
+
+.product-row select {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+/* ── Unit Price Output ── */
+.unit-price {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  min-width: clamp(70px, 20vw, 100px);
+  text-align: center;
+  padding-bottom: 2px;
+}
+.unit-price label {
+  font-family: var(--font-head);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-text);
+}
+.unit-price .price-value {
+  font-family: var(--font-num);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--black);
+  white-space: nowrap;
+}
+.unit-price .price-unit {
+  font-family: var(--font-num);
+  font-size: var(--text-xs);
+  color: var(--gray-text);
+}
+
+.best-badge {
+  font-family: var(--font-head);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--green);
+  color: var(--white);
+  padding: 2px 6px;
+  display: inline-block;
+}
+
+/* ── Remove Button ── */
+.btn-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-height: 44px;
+  background: none;
+  border: 2px solid var(--red);
+  color: var(--red);
+  font-size: 1.3rem;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: background 0.1s, color 0.1s;
+}
+.btn-remove:hover {
+  background: var(--red);
+  color: var(--white);
+}
+
+/* ── Responsive: Tablet+ ── */
+@media (min-width: 768px) {
+  .product-row {
+    grid-template-columns: 1.2fr 1.2fr 0.8fr auto auto;
+    gap: var(--space-md);
+  }
+  .unit-price {
+    min-width: 110px;
+  }
+}
+
+/* ── Responsive: Desktop ── */
+@media (min-width: 1280px) {
+  .product-row {
+    gap: var(--space-lg);
+  }
+}
